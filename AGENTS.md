@@ -8,6 +8,21 @@ This repository contains the current Mash REST API. It owns server-side business
 
 Read the portable [Conloq/Mash context index](https://github.com/conloq/.github/blob/main/PROJECT_CONTEXT.md) before non-trivial work. Query Project #2, Issues, PRs, branches, checks, and protections live; this file is not an operational-state snapshot.
 
+## Implementing an issue
+
+Follow these before writing code. They are enough to do the work. [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md) has the details and the PR template explanation; if you cannot open it, keep going with the rules below.
+
+1. Read the issue and its comments, then [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (roadmap and durable decisions, old `conloq/mash#66`). Both are required, not optional.
+   If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/Back-End/issues/<N>` and `.../issues/<N>/comments`.
+2. Stop and ask before coding if any of these is true:
+   - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement;
+   - the issue conflicts with a decision in `conloq/documentation#56` or with code at `origin/main`. Write `DIVERGENT`, cite both sides, and wait.
+     A user asking you to "implement" it is not a decision on the conflict.
+3. Do only what the issue's Contrato, Regras and Critérios ask. Anything else goes to "Fora do escopo" in the PR.
+4. Update affected docs in the same branch: `config/swagger.json` for any route or payload change, a migration for any schema change, `README.md`/`.env.example` for new config. If nothing is affected, write `Docs: sem impacto` and why.
+5. Run `npm run format:check` and `npm test` and paste the real output. Anything you did not run is "não verificado".
+6. Open the PR with the org template. If you cannot load it, the PR body must still have: issue link, what changed, docs updated (or `Docs: sem impacto` and why), checks run with real output, "não verificado" list, and out of scope. Put route evidence in the PR, not in another issue. Never merge, never move the card to Done.
+
 ## Canonical local sources
 
 - `package.json`: declared commands and dependencies.
