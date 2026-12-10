@@ -91,6 +91,8 @@ A especificação dos endpoints do depósito do PI (03/11/2026) está nas issues
 | `npm run db:seed`                                    | Recria o usuário de teste; só roda com `NODE_ENV=development`    |
 | `npm run dev`                                        | Aplica migrations e inicia a API com nodemon (desenvolvimento)   |
 | `npm start`                                          | Aplica migrations pelo `prestart` e inicia com `node` (produção) |
+| `npm test`                                           | Teste de fumaça: sobe a API e confere `GET /health`              |
+| `npm run format:check`                               | Confere a formatação com Prettier (o mesmo check do CI)          |
 | `npx sequelize-cli db:migrate:status`                | Lista migrations aplicadas e pendentes                           |
 | `npm run db:migrate:undo`                            | Desfaz a última migration no ambiente local                      |
 | `npm run db:migrate:undo:all`                        | Desfaz todas no ambiente local; não usar no banco publicado      |
