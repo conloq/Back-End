@@ -13,7 +13,7 @@ Read the portable [Conloq/Mash context index](https://github.com/conloq/.github/
 Follow these before writing code. They are enough to do the work. [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md) has the details and the PR template explanation; if you cannot open it, keep going with the rules below.
 
 1. Read the issue and its comments, then [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (roadmap and durable decisions, old `conloq/mash#66`). Both are required, not optional.
-   If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/Back-End/issues/<N>` and `.../issues/<N>/comments`.
+   If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/<repo>/issues/<N>` and `.../issues/<N>/comments?per_page=100` (use the issue's own repo; follow the `Link` header until every comment page is read).
 2. Stop and ask before coding if any of these is true:
    - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement;
    - the issue conflicts with a decision in `conloq/documentation#56` or with code at `origin/main`. Write `DIVERGENT`, cite both sides, and wait.
