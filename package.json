@@ -4,14 +4,15 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"test/**/*.test.js\"",
     "dev": "npm run db:migrate && nodemon app.js",
     "start": "node app.js",
     "prestart": "npm run db:migrate",
     "db:migrate": "npx sequelize-cli db:migrate",
     "db:migrate:undo": "npx sequelize-cli db:migrate:undo",
     "db:migrate:undo:all": "npx sequelize-cli db:migrate:undo:all",
-    "db:seed": "node scripts/seed-local.js"
+    "db:seed": "node scripts/seed-local.js",
+    "format:check": "npx --yes prettier@3 --check ."
   },
   "repository": {
     "type": "git",

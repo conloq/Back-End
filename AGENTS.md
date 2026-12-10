@@ -21,7 +21,9 @@ Read the portable [Conloq/Mash context index](https://github.com/conloq/.github/
 - Install declared dependencies: `npm install`.
 - Apply pending migrations: `npm run db:migrate`.
 - Start the API: `npm start` (the declared `prestart` runs migrations before `nodemon app.js`; use an appropriately configured database).
-- `npm test` is currently a placeholder in `package.json` (`echo "Error: no test specified" && exit 1`); it is not a test suite and is expected to fail. Do not report it as a passing validation.
+- `npm test` runs a smoke test (`test/smoke.test.js`): it boots the API and checks `GET /health`. With `SMOKE_REQUIRE_DB=true` it also requires a successful database connection. It is a smoke test, not coverage of routes or business rules.
+- `npm run format:check` checks Prettier formatting.
+- CI: `.github/workflows/verify-pull-request.yml` (job `test-and-lint`) runs install, format check, migrations up, down and up again, and `npm test` against a throwaway MySQL service on every PR and push to `main`.
 - Do not invent a test command. Select checks from the changed route/contract and task acceptance criteria; never run migrations against a shared or production database for documentation-only validation.
 
 ## Cross-repo boundaries

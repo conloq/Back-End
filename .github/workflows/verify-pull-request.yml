@@ -1,0 +1,70 @@
+name: Verify Pull Request
+
+# Mínimo de CI recomendado na Fatec: instala limpo, confere estilo e roda os testes
+# a cada PR e push na main. O job "test-and-lint" é o check que a proteção da main exige.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Banco descartável, só deste job. Nunca aponta para TiDB nem outro banco compartilhado.
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci
+          MYSQL_DATABASE: mash_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      NODE_ENV: development
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ci
+      DB_DATABASE: mash_ci
+      DB_SSL: 'false'
+      JWT_SECRET_KEY: ci-only-not-a-secret
+      SMOKE_REQUIRE_DB: 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências (ambiente limpo)
+        run: npm ci
+
+      - name: Conferir formatação (Prettier)
+        run: npm run format:check
+
+      - name: Aplicar migrations
+        run: npm run db:migrate
+
+      - name: Desfazer e reaplicar migrations (confere os "down")
+        run: npm run db:migrate:undo:all && npm run db:migrate
+
+      - name: Testes
+        run: npm test
