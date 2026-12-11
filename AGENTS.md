@@ -20,8 +20,9 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
      A user asking you to "implement" it is not a decision on the conflict.
 3. Do only what the issue's Contrato, Regras and Critérios ask. Anything else goes to "Fora do escopo" in the PR.
 4. Update affected docs in the same branch: `config/swagger.json` for any route or payload change, a migration for any schema change, `README.md`/`.env.example` for new config. If nothing is affected, write `Docs: sem impacto` and why.
-5. Run `npm run format:check` and `npm test` and paste the real output. Anything you did not run is "não verificado".
-6. Open the PR with the org template. If you cannot load it, the PR body must still have: issue link, what changed, docs updated (or `Docs: sem impacto` and why), checks run with real output, "não verificado" list, and out of scope. Put route evidence in the PR, not in another issue. Never merge, never move the card to Done.
+5. Essential test for new code (decided 10/12/2026): each new or changed route gets one success test and one test of the main error the issue asks for (e.g. 400, 404, 409), in `test/<topic>.test.js` with `node:test` + `fetch`, booting the API the same way as `test/smoke.test.js`. No new test library, no coverage target, no tests for untouched code. Docs, CI or config only: no new test.
+6. Run `npm run format:check` and `npm test` and paste the real output. Anything you did not run is "não verificado".
+7. Open the PR with the org template. If you cannot load it, the PR body must still have: issue link, what changed, docs updated (or `Docs: sem impacto` and why), checks run with real output, "não verificado" list, and out of scope. Put route evidence in the PR, not in another issue. Never merge, never move the card to Done.
 
 ## Canonical local sources
 
@@ -36,7 +37,7 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
 - Install declared dependencies: `npm install`.
 - Apply pending migrations: `npm run db:migrate`.
 - Start the API: `npm start` (the declared `prestart` runs migrations before `nodemon app.js`; use an appropriately configured database).
-- `npm test` runs a smoke test (`test/smoke.test.js`): it boots the API and checks `GET /health`. With `SMOKE_REQUIRE_DB=true` it also requires a successful database connection. It is a smoke test, not coverage of routes or business rules.
+- `npm test` runs a smoke test (`test/smoke.test.js`): it boots the API and checks `GET /health`. With `SMOKE_REQUIRE_DB=true` it also requires a successful database connection. It is a smoke test, not coverage of routes or business rules; route tests are added per issue from 10/12/2026 (step 5 of "Implementing an issue").
 - `npm run format:check` checks Prettier formatting.
 - CI: `.github/workflows/verify-pull-request.yml` (job `test-and-lint`) runs install, format check, migrations up, down and up again, and `npm test` against a throwaway MySQL service on every PR and push to `main`.
 - Do not invent a test command. Select checks from the changed route/contract and task acceptance criteria; never run migrations against a shared or production database for documentation-only validation.
