@@ -16,6 +16,8 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
    If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/<repo>/issues/<N>` and `.../issues/<N>/comments?per_page=100` (use the issue's own repo; follow the `Link` header until every comment page is read).
 2. Stop and ask before coding if any of these is true:
    - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement;
+   - the issue body has no line `Validada em <sha> (<data>)` (the Team Lead's check stamp). Nobody takes an issue without it, in any status;
+   - code the issue cites changed since that SHA (`git log --oneline <sha>..origin/main -- <cited files>`), or the issue body, criteria or blockers were edited after that date, and an instruction no longer matches. Report the file or section, the commit or edit, and the affected instruction;
    - the issue conflicts with a decision in `conloq/documentation#56` or with code at `origin/main`. Write `DIVERGENT`, cite both sides, and wait.
      A user asking you to "implement" it is not a decision on the conflict.
 3. Do only what the issue's Contrato, Regras and Critérios ask. Anything else goes to "Fora do escopo" in the PR.
@@ -51,6 +53,6 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
 
 ## Integration and context impact
 
-Use a branch and Pull Request; do not commit directly to `main`. Required human approvals are zero; peer review may occur but is not a required approval gate. Before claiming a PR is mergeable, query current branch protection, organization rulesets, required checks, conversation-resolution settings, and actor permissions live.
+Use a branch and Pull Request; do not commit directly to `main`. Branch `<type>/<N>-<short-description>` from `origin/main`. `main` requires the CI check `test-and-lint` and 1 approval from another person, dismissed on a new commit (checked on 12/12/2026); the reviewer follows the lesson 08 verdict map in [FLUXO.md](https://github.com/conloq/.github/blob/main/FLUXO.md), phase C. Before claiming a PR is mergeable, query current branch protection, organization rulesets, required checks, conversation-resolution settings, and actor permissions live.
 
 For route, model, migration, or configuration changes, compare implementation, Swagger, tests/validation, frontend consumers, database reference docs, and relevant durable decisions. Update only surfaces actually affected. A local result does not prove cross-repo consistency; link the relevant Issue/PR when one genuinely covers the change.
