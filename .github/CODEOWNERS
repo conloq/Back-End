@@ -1,2 +1,3 @@
-# Todo Pull Request pede revisão do Tech Lead (aula 08 de GAPS)
-* @haimonvieira
+# Revisores pedidos automaticamente (aula 08 de GAPS). O GitHub não pede revisão ao autor do PR:
+# PR aberto pela conta do Haimon (ou pelos agentes dele) cai para o João; a regra de 1 aprovação de outra pessoa está no FLUXO.md do conloq/.github.
+* @haimonvieira @joaoalexandre77
