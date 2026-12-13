@@ -71,7 +71,7 @@ Nunca versione o `.env` nem preencha segredos no arquivo de exemplo.
 - Colunas em português mudam de nome: `nome` → `name`, `fone` → `phone`.
 - A regra de 13/10 (banco em camelCase) foi revertida em 15/10; a de 28/09 (snake_case também no JSON) continua substituída.
 
-A especificação dos endpoints do depósito do PI (03/11/2026) está nas issues de [`conloq/mash`](https://github.com/conloq/mash/issues/66): 14 rotas em 3 grupos: 5 de receitas, 4 de rampas de temperatura e 5 de lotes. Rotas de conta não entram nessa contagem.
+A especificação dos endpoints do depósito do PI (03/11/2026) está no roadmap [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (antes `conloq/mash#66`, migrado em 09/12/2026): 14 rotas em 3 grupos: 5 de receitas, 4 de rampas de temperatura e 5 de lotes. Rotas de conta não entram nessa contagem.
 
 ## Banco e migrations (decisão de 12/10/2026)
 
@@ -123,11 +123,11 @@ Use o rollback do Render para voltar ao deploy anterior da aplicação. Isso nã
 
 ## Regras de contribuição
 
-- **Nunca commitar direto na `main`**: branch própria + Pull Request obrigatório (ver [#35](https://github.com/conloq/mash/issues/35)). Aprovação humana obrigatória: **0**; revisão por pares pode ocorrer, mas não é requisito de aprovação.
+- **Nunca commitar direto na `main`**: branch própria + Pull Request obrigatório (ver [#35](https://github.com/conloq/mash/issues/35)). A `main` exige o check `test-and-lint`; aprovação humana obrigatória: **0** (o Haimon tirou a exigência em 13/12/2026).
 - **Proteções e automação:** CodeRabbit pode comentar e CodeQL pode reportar achados. Essas ferramentas, por si só, não definem um gate de merge. Consulte ao vivo as branch protections, rulesets, checks obrigatórios, resolução de conversas e permissões antes de afirmar se o merge está liberado.
-- Conventional Commits em pt-BR: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Branch `<tipo>/<número da issue>-<descrição-curta>`; o Pull Request fecha a issue com `Closes conloq/mash#NN`.
-- Cada rota entregue é documentada em `config/swagger.json` no mesmo Pull Request e tem a validação manual registrada na [#41](https://github.com/conloq/mash/issues/41).
-- Épicos em `conloq/mash`: [#30](https://github.com/conloq/mash/issues/30) (base da API: padrões, schema e evidências), [#83](https://github.com/conloq/mash/issues/83) (conta e segurança), [#80](https://github.com/conloq/mash/issues/80) (receitas e rampas), [#81](https://github.com/conloq/mash/issues/81) (lotes) e [#82](https://github.com/conloq/mash/issues/82) (teste de iodo). O recorte vigente do semestre está na [#66](https://github.com/conloq/mash/issues/66).
+- Conventional Commits em pt-BR: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Branch `<tipo>/<número da issue>-<descrição-curta>`; o Pull Request fecha a issue com `Closes #NN` (issue de outro repo: `Closes conloq/<repo>#NN`).
+- Cada rota entregue é documentada em `config/swagger.json` no mesmo Pull Request e traz 1 teste do sucesso e 1 do erro principal em `test/<assunto>.test.js` (tabela "Teste novo" do [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md)); código antigo não tocado fica sem teste por enquanto ([conloq/mash#41](https://github.com/conloq/mash/issues/41)).
+- Épicos e recorte do semestre: as issues abertas da `conloq/mash` foram migradas em 09/12/2026. Épicos em `conloq/documentation` ([#64](https://github.com/conloq/documentation/issues/64) conta e segurança, [#62](https://github.com/conloq/documentation/issues/62) receitas e rampas, [#63](https://github.com/conloq/documentation/issues/63) lotes); recorte e decisões no roadmap [conloq/documentation#56](https://github.com/conloq/documentation/issues/56).
 
 ## Estrutura
 
