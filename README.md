@@ -71,7 +71,7 @@ Nunca versione o `.env` nem preencha segredos no arquivo de exemplo.
 - Colunas em português mudam de nome: `nome` → `name`, `fone` → `phone`.
 - A regra de 13/10 (banco em camelCase) foi revertida em 15/10; a de 28/09 (snake_case também no JSON) continua substituída.
 
-A especificação dos endpoints do depósito do PI (03/11/2026) está nas issues de [`conloq/mash`](https://github.com/conloq/mash/issues/66): 14 rotas em 3 grupos: 5 de receitas, 4 de rampas de temperatura e 5 de lotes. Rotas de conta não entram nessa contagem.
+A especificação dos endpoints do depósito do PI (03/11/2026) está no roadmap [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (antes `conloq/mash#66`, migrado em 09/12/2026): 14 rotas em 3 grupos: 5 de receitas, 4 de rampas de temperatura e 5 de lotes. Rotas de conta não entram nessa contagem.
 
 ## Banco e migrations (decisão de 12/10/2026)
 
