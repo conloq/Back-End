@@ -123,7 +123,7 @@ Use o rollback do Render para voltar ao deploy anterior da aplicação. Isso nã
 
 ## Regras de contribuição
 
-- **Nunca commitar direto na `main`**: branch própria + Pull Request obrigatório (ver [#35](https://github.com/conloq/mash/issues/35)). A `main` exige o check `test-and-lint` e 1 aprovação de outra pessoa, que cai com commit novo (conferido em 12/12/2026); o revisor segue o mapa de parecer da aula 08, fase C do [FLUXO.md](https://github.com/conloq/.github/blob/main/FLUXO.md).
+- **Nunca commitar direto na `main`**: branch própria + Pull Request obrigatório (ver [#35](https://github.com/conloq/mash/issues/35)). A `main` exige o check `test-and-lint`; aprovação humana obrigatória: **0** (o Haimon tirou a exigência em 13/12/2026).
 - **Proteções e automação:** CodeRabbit pode comentar e CodeQL pode reportar achados. Essas ferramentas, por si só, não definem um gate de merge. Consulte ao vivo as branch protections, rulesets, checks obrigatórios, resolução de conversas e permissões antes de afirmar se o merge está liberado.
 - Conventional Commits em pt-BR: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. Branch `<tipo>/<número da issue>-<descrição-curta>`; o Pull Request fecha a issue com `Closes #NN` (issue de outro repo: `Closes conloq/<repo>#NN`).
 - Cada rota entregue é documentada em `config/swagger.json` no mesmo Pull Request e traz 1 teste do sucesso e 1 do erro principal em `test/<assunto>.test.js` (tabela "Teste novo" do [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md)); código antigo não tocado fica sem teste por enquanto ([conloq/mash#41](https://github.com/conloq/mash/issues/41)).
