@@ -1,0 +1,26 @@
+# Atualização semanal de dependências, agrupada para abrir poucos PRs
+version: 2
+
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+
+    open-pull-requests-limit: 5
+
+    # Menores e correções juntas em um PR; versão maior vem em PR separado
+    groups:
+      npm-minor-patch:
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+
+    open-pull-requests-limit: 5
+
+    groups:
+      github-actions:
+        patterns: ['*']
