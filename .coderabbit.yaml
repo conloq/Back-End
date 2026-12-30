@@ -17,6 +17,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # 0 = não pausa a revisão depois de 5 envios no mesmo PR
+    auto_pause_after_reviewed_commits: 0
     base_branches:
       - 'main'
   finishing_touches:
